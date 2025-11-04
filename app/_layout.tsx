@@ -1,24 +1,35 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { useFonts } from "expo-font";
+import { Slot } from "expo-router";
+import * as SplashScreen from 'expo-splash-screen';
+import { useEffect } from "react";
+import "./global.css";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+SplashScreen.preventAutoHideAsync();
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+const rootLayout = () => {
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+    const [fontsLoaded, error] = useFonts ({
+     'DancingScriptMedium': require('../assets/fonts/DancingScript-Medium.ttf'),
+     'DancingScriptBold': require('../assets/fonts/DancingScript-Bold.ttf'),
+     'DancingScriptRegular': require('../assets/fonts/DancingScript-Regular.ttf')   
+    })
 
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+    useEffect(() => {
+
+        if(error) throw error;
+
+        if (fontsLoaded) {
+            SplashScreen.hideAsync();
+        }
+    }, [fontsLoaded, error]);
+
+    if(!fontsLoaded && !error) {
+        return null;
+    }
+
+    return (
+        <Slot />
+    )
 }
+
+export default rootLayout;
