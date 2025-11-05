@@ -15,7 +15,7 @@ const ProductsScreen = () => {
 
                         <View className="flex flex-row justify-between mt-2">
                             <Text className="text-lg font-dancing-bold">${item.price}</Text>
-                            <Link href={`/tabs/(stack)/products/${item.id}`} className="text-primary">
+                            <Link href={`/drawer/tabs/products/${item.id}`} className="text-primary">
                                 Ver
                             </Link>
                         </View>

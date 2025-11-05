@@ -8,7 +8,8 @@ const DrawerLayout = () => {
     <Drawer
         drawerContent={CustomDrawer}
         screenOptions={{
-            overlayColor: 'rgba(0, 0, 0, 0.4)',
+          headerShown: false,
+            overlayColor: 'rgba(0, 0, 0, 0.5)',
             drawerActiveTintColor: 'indigo',
             headerShadowVisible: false,
             sceneStyle: {
@@ -18,9 +19,25 @@ const DrawerLayout = () => {
         }}
     >
       <Drawer.Screen
+        name="tabs" // This is the name of the page and must match the url from root
+        options={{
+          drawerLabel: 'Tab + Stack',
+          drawerLabelStyle: {
+            fontFamily: 'DancingScriptBold'
+          },
+          title: 'Tabs + Stack',
+          drawerIcon: ({focused, color, size}) => (
+            <Ionicons name="person-circle-outline" size={size} color={color} />
+          ),
+        }}
+      />
+      <Drawer.Screen
         name="user/index" // This is the name of the page and must match the url from root
         options={{
           drawerLabel: 'User',
+          drawerLabelStyle: {
+            fontFamily: 'DancingScriptBold'
+          },
           title: 'Usuario',
           drawerIcon: ({focused, color, size}) => (
             <Ionicons name="person-circle-outline" size={size} color={color} />
@@ -30,7 +47,10 @@ const DrawerLayout = () => {
       <Drawer.Screen
         name="schedule/index" // This is the name of the page and must match the url from root
         options={{
-          drawerLabel: 'schedule',
+          drawerLabel: 'Schedule',
+          drawerLabelStyle: {
+            fontFamily: 'DancingScriptBold'
+          },
           title: 'Horario',
           drawerIcon: ({focused, color, size}) => (
             <Ionicons name="calendar-outline" size={size} color={color} />
