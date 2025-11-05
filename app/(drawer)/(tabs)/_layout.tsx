@@ -30,6 +30,7 @@ const tabLayout = () => {
                 name="home/index"
                 options={{
                 title: 'Home tab',
+                headerShown: true,
                 tabBarIcon: ({ color }) => <Ionicons size={28} name="home-outline" color={color} />,
                 }}
             />
@@ -37,6 +38,7 @@ const tabLayout = () => {
                 name="favorites/index"
                 options={{
                 title: 'Favorites tab',
+                headerShown: true,
                 tabBarIcon: ({ color }) => <Ionicons size={28} name="star-outline" color={color} />,
                 }}
             />

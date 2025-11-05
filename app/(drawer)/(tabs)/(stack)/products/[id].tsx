@@ -10,7 +10,7 @@ const ProductScreen = () => {
 
 
     if (!product) {
-        return <Redirect href="/drawer/tabs/products" />;
+        return <Redirect href="/products" />;
     }
 
     return (
