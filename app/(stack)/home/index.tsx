@@ -7,18 +7,24 @@ const HomeScreen = () => {
     return (
         <SafeAreaView>
             <View className="px-10 mt-5">
-
-                <Link href="/products" asChild>                
-                 <CustomButton color="primary" className="mb-5">ir a productos 2</CustomButton>
-                </Link>
                 
                 <CustomButton color="primary" className="mb-5" onPress={() => router.push('/products')}>
-                    Ir a productos
+                    Productos
                 </CustomButton>
 
-                <CustomButton variant="text-only" color="primary" className="mb-5" onPress={() => router.push('/products')}>
-                    Ir a productos
+                <CustomButton color="secondary" className="mb-5" onPress={() => router.push('/profile')}>
+                    Perfil
                 </CustomButton>
+                
+                <CustomButton color="tertiary" className="mb-5" onPress={() => router.push('/settings')}>
+                    Ajustes
+                </CustomButton>
+
+                <Link href="/products" asChild>                
+                    <CustomButton variant="text-only" color="primary" className="mb-5">
+                        Cerrar
+                    </CustomButton>
+                </Link>
 
                 {/* <Text>HomeScreen</Text>
 

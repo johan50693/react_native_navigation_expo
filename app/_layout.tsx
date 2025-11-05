@@ -27,9 +27,7 @@ const rootLayout = () => {
         return null;
     }
 
-    return (
-        <Slot />
-    )
+    return <Slot />
 }
 
 export default rootLayout;
