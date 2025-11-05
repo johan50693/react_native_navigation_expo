@@ -8,7 +8,6 @@ const DrawerLayout = () => {
     <Drawer
         drawerContent={CustomDrawer}
         screenOptions={{
-          headerShown: false,
             overlayColor: 'rgba(0, 0, 0, 0.5)',
             drawerActiveTintColor: 'indigo',
             headerShadowVisible: false,
@@ -22,6 +21,7 @@ const DrawerLayout = () => {
         name="(tabs)" // This is the name of the page and must match the url from root
         options={{
           drawerLabel: 'Tab + Stack',
+          headerShown: false,
           drawerLabelStyle: {
             fontFamily: 'DancingScriptBold'
           },
@@ -39,6 +39,9 @@ const DrawerLayout = () => {
             fontFamily: 'DancingScriptBold'
           },
           title: 'Usuario',
+          headerTitleStyle: {
+            fontFamily: 'DancingScriptBold'
+          },
           drawerIcon: ({focused, color, size}) => (
             <Ionicons name="person-circle-outline" size={size} color={color} />
           ),
@@ -52,6 +55,9 @@ const DrawerLayout = () => {
             fontFamily: 'DancingScriptBold'
           },
           title: 'Horario',
+          headerTitleStyle: {
+            fontFamily: 'DancingScriptBold'
+          },
           drawerIcon: ({focused, color, size}) => (
             <Ionicons name="calendar-outline" size={size} color={color} />
           ),

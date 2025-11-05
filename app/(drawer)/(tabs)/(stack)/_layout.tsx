@@ -1,6 +1,20 @@
-import { Stack } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
+import { DrawerActions } from "@react-navigation/native";
+import { router, Stack, useNavigation } from "expo-router";
 
 const StackLayout = () => {
+
+    const navigation = useNavigation();
+
+    const onHeaderLeftClick = (canGoBack: boolean | undefined) => {
+        if(canGoBack){
+            router.back();
+            return;
+        }else{
+            navigation.dispatch(DrawerActions.toggleDrawer);
+        }
+    }
+    
     return (
         <Stack
             screenOptions={{
@@ -12,6 +26,15 @@ const StackLayout = () => {
                 headerTitleStyle: {
                     fontFamily: 'DancingScriptBold'
                 },
+                headerLeft: ({tintColor,canGoBack}) => (
+                    <Ionicons
+                        className="mr-5"
+                        name={canGoBack ? 'arrow-back' : 'menu'}
+                        size={28}
+                        color={tintColor}
+                        onPress={() => onHeaderLeftClick(canGoBack)}
+                    />
+                ),
             }}
         >
             <Stack.Screen name="home/index" options={{ title: 'Inicio' }} />
