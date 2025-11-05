@@ -7,9 +7,14 @@ const tabLayout = () => {
         <Tabs screenOptions={{ 
             tabBarActiveTintColor: 'green',
             
+            headerShown: false,
             headerShadowVisible: false,
             headerTitleStyle: {
                 fontFamily: 'DancingScriptBold'
+            },
+
+            tabBarStyle:{
+                backgroundColor: 'white'
             },
         }}>
 

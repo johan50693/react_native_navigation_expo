@@ -5,7 +5,7 @@ const StackLayout = () => {
         <Stack
             screenOptions={{
                 headerShadowVisible: false,
-                headerShown: false,
+                headerShown: true,
                 contentStyle: {
                     backgroundColor: 'white'
                 },
